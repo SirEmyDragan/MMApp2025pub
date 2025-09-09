@@ -1,0 +1,38 @@
+<% layout('layouts/boilerplate') %>
+<div class="row">
+    <h1 class="text-center">Edit Task</h1>
+    <div class="col-md-6 offset-md-3">
+        <form action="/projects/<%= project._id %>/comments/<%= comment._id %>?_method=PUT" method="POST" novalidate class="validated-form">
+            
+            <div class="mb-3">  <!-- Status -->
+                <div><label class="form-label" for="taskstatus">Status</label></div>
+                <div class="btn-group" id="taskstatus" role="group" aria-label="Basic radio toggle button group" required>
+                    <input type="radio" class="btn-check" name="comment[taskstatus]" id="proposed-status" value="Proposed" <%= comment.taskstatus === 'Proposed' ? 'checked' : '' %>>
+                    <label class="btn btn-secondary" for="proposed-status">Proposed</label>
+                  
+                    <input type="radio" class="btn-check" name="comment[taskstatus]" id="active-status" value="Active" <%= comment.taskstatus === 'Active' ? 'checked' : '' %>>
+                    <label class="btn btn-warning" for="active-status">Active</label>
+                  
+                    <input type="radio" class="btn-check" name="comment[taskstatus]" id="frozen-status" value="Frozen" <%= comment.taskstatus === 'Frozen' ? 'checked' : '' %>>
+                    <label class="btn btn-info" for="frozen-status">Frozen</label>
+
+                    <input type="radio" class="btn-check" name="comment[taskstatus]" id="completed-status" value="Completed" <%= comment.taskstatus === 'Completed' ? 'checked' : '' %>>
+                    <label class="btn btn-success" for="completed-status">Completed</label>
+
+                    <input type="radio" class="btn-check" name="comment[taskstatus]" id="canceled-status" value="Canceled" <%= comment.taskstatus === 'Canceled' ? 'checked' : '' %>>
+                    <label class="btn btn-danger" for="canceled-status">Canceled</label>
+                </div>
+            </div>
+            
+            <div class="mb-3">  <!-- Description -->
+                <label class="form-label" for="body">Description</label>
+                <textarea class="form-control" id="body" name="comment[body]" rows="3" required><%= comment.body %></textarea>
+            </div>
+
+            <div class="mb-3"> <!-- Update button -->
+                <button class="btn btn-success">Update Task</button>
+            </div>
+        </form>
+        <a href="/projects/<%= project._id %>">Back To Project</a>
+    </div>
+</div>

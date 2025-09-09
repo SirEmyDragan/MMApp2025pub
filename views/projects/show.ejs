@@ -1,0 +1,126 @@
+<% layout('layouts/boilerplate')%>
+<link rel="stylesheet" href="/stylesheets/stars.css">
+
+<div class="row">
+    <div class="col-6">
+        <div id="projectCarouselControls" class="carousel slide" data-bs-ride="carousel" data-bs-interval="false">
+            <div class="carousel-inner">
+                <% project.images.forEach((img, i) => { %>
+                    <div class="carousel-item <%= i === 0 ? 'active' : ''%>">
+                        <img crossorigin="anonymous" src="<%= img.url %>" class="d-block w-100" alt="">
+                    </div>
+                <% }) %>
+            </div>
+            <% { %>
+                <button class="carousel-control-prev" type="button" data-bs-target="#projectCarouselControls"  data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="sr-only visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#projectCarouselControls"  data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="sr-only visually-hidden">Next</span>
+                </button>
+            <% } %>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><%= project.title%></h5>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>Managed</strong> by <strong><%= project.author.username%></strong></li>
+                <li class="list-group-item"><%= project.description%></li>
+
+                <% if( project.status == "Proposed"){ %>
+                    <li class="list-group-item"><strong>Status: </strong><button class="btn btn-secondary"><%= project.status%></button></li>
+                <%} else if( project.status == "Active"){ %>
+                    <li class="list-group-item"><strong>Status: </strong><button class="btn btn-warning"><%= project.status%></button></li>
+                <%} else if( project.status == "Frozen"){ %>
+                    <li class="list-group-item"><strong>Status: </strong><button class="btn btn-info"><%= project.status%></button></li>
+                <%} else if( project.status == "Completed"){ %>
+                    <li class="list-group-item"><strong>Status: </strong><button class="btn btn-success"><%= project.status%></button></li>
+                <%} else if( project.status == "Canceled"){ %>
+                    <li class="list-group-item"><strong>Status: </strong><button class="btn btn-danger"><%= project.status%></button></li>          
+                <%} %>    
+
+                <li class="list-group-item"><strong>Team Location: </strong><%= project.location%></li>
+            </ul>
+            <%  if( currentUser && project.author.equals(currentUser._id) || currentUser && currentUser.isAdmin)  {%>
+            <div class="card-body">
+                <a class="card-link btn btn-warning" href="/projects/<%=project._id%>/edit">Edit</a>
+                <form class="d-inline" action="/projects/<%=project._id%>?_method=DELETE" method="POST">
+                    <button class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+            <% } %>
+            <div class="card-footer text-muted">2 days ago</div>
+        </div>
+    </div>
+
+    <div class="col-6">
+        <% if(currentUser){ %>
+        <h2>Project Tasks Current Status & Updates</h2>
+        <form action="/projects/<%=project._id%>/comments" method="POST" class="mb-3 validated-form" novalidate>
+            <div><label class="form-label" for="comment-task-status"><strong>Task Status</strong></label></div>
+            <div class="btn-group" id="comment-task-status" role="group" aria-label="Basic radio toggle button group" required>
+                <input type="radio" class="btn-check" name="comment[taskstatus]" id="proposed-task-status" value="Proposed" autocomplete="off">
+                <label class="btn btn-sm btn-secondary" for="proposed-task-status">Proposed</label>
+                  
+                <input type="radio" class="btn-check" name="comment[taskstatus]" id="active-task-status" value="Active" autocomplete="off">
+                <label class="btn btn-sm btn-warning" for="active-task-status">Active</label>
+                  
+                <input type="radio" class="btn-check" name="comment[taskstatus]" id="frozen-task-status" value="Frozen" autocomplete="off">
+                <label class="btn btn-sm btn-info" for="frozen-task-status">Frozen</label>
+
+                <input type="radio" class="btn-check" name="comment[taskstatus]" id="completed-task-status" value="Completed" autocomplete="off">
+                <label class="btn btn-sm btn-success" for="completed-task-status">Completed</label>
+
+                <input type="radio" class="btn-check" name="comment[taskstatus]" id="canceled-task-status" value="Canceled" autocomplete="off">
+                <label class="btn btn-sm btn-danger" for="canceled-task-status">Canceled</label>
+            </div>
+            
+            <div class="mt-3 mb-3">
+                <label class="form-label" for="body"><strong>Task Description:</strong></label>
+                <textarea class="form-control" name="comment[body]" id="body" cols="30" rows="3" required></textarea>
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+            </div>
+            <button class="btn btn-success">Submit</button>
+        </form>
+        <% } %>
+        <% for(let comment of project.comments) { %>
+        <div class="card mb-3 ">
+            <div class="card-body">
+                <h4 class="card-title"> <%= comment.author.username%></h4>
+                
+                <!-- Task Status: -->
+                <% if( comment.taskstatus == "Proposed"){ %>
+                    <p><strong>Status: </strong><button class="btn btn-sm btn-secondary"><%= comment.taskstatus%></button></p>
+                <%} else if( comment.taskstatus == "Active"){ %>
+                    <p><strong>Status: </strong><button class="btn btn-sm btn-warning"><%= comment.taskstatus%></button></p>
+                <%} else if( comment.taskstatus == "Frozen"){ %>
+                    <p><strong>Status: </strong><button class="btn btn-sm btn-info"><%= comment.taskstatus%></button></p>
+                <%} else if( comment.taskstatus == "Completed"){ %>
+                    <p><strong>Status: </strong><button class="btn btn-sm btn-success"><%= comment.taskstatus%></button></p>
+                <%} else if( comment.taskstatus == "Canceled"){ %>
+                    <p><strong>Status: </strong><button class="btn btn-sm btn-danger"><%= comment.taskstatus%></button></p>          
+                <%} %> 
+
+                <p class="card-text"><strong>Comment: </strong><%= comment.body %></p>
+                <%  if( currentUser && comment.author.equals(currentUser._id) || currentUser && currentUser.isAdmin)  {%>
+                    <a class="btn btn-sm btn-warning" href="/projects/<%=project._id%>/comments/<%=comment._id%>/edit?id=<%=project._id%>">Edit Task</a>
+                    <form class="d-inline" action="/projects/<%=project._id%>/comments/<%=comment._id%>?_method=DELETE" method="POST">
+                      <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+        <% } %>
+    </div>
+</div>
+
+<script> 
+    const project = <%- JSON.stringify(project) %>
+    // const project = '<%- JSON.stringify(project) %>';
+</script>
