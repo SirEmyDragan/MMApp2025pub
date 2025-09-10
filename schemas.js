@@ -13,6 +13,7 @@ const extension = (Joi) => ({
                 const clean = sanitizeHtml(value, {
                     allowedTags: [],
                     allowedAttributes: {},
+                    textFilter: (text) => text
                 });
                 if (clean !== value) return helpers.error('string.escapeHTML', { value })
                 return clean;

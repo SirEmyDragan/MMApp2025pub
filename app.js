@@ -30,7 +30,7 @@ const MongoStore = require('connect-mongo'); // const MongoStore = require('conn
 
 // Production DB URL or Development DB URL:
 // const dbUrl = 'mongodb://127.0.0.1:27017/mmapp'; // process.env.DB_URL || const dbUrl = 'mongodb://localhost:27017/mmapp';
-const dbUrl = process.env.DB_URL;
+const dbUrl = process.env.DB_URL || 'mongodb://127.0.0.1:27017/mmapp';
 
 mongoose.set('strictQuery', true);
 // mongoose.set('strictQuery', false);
